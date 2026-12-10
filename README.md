@@ -75,21 +75,15 @@ rows), and a read-only settings page showing the detector's thresholds.
 
 ## Author
 
-<table>
-<tr><td>• <strong>Ragib Shahriar Abeg</strong> · ID 2304017</td></tr>
-<tr><td align="center">
-<a href="https://www.linkedin.com/in/rsabeg"><img src="https://img.shields.io/badge/LinkedIn-000000?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
-<a href="https://github.com/rsabeg"><img src="https://img.shields.io/badge/rsabeg-7C3AED?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"></a>
-</td></tr>
-<tr><td>• <strong>Joydeb Roy Nitai</strong> · ID 2304030</td></tr>
-<tr><td align="center">
-<a href="https://www.linkedin.com/in/joydeb-roy-nitai-ba3a71424/"><img src="https://img.shields.io/badge/LinkedIn-000000?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
-</td></tr>
-<tr><td>• <strong>MD Harun Or Rashid</strong> · ID 2304002</td></tr>
-<tr><td align="center">
-<a href="https://www.linkedin.com/in/md-harun-or-rashid-5809a6377/"><img src="https://img.shields.io/badge/LinkedIn-000000?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
-</td></tr>
-</table>
+- **Ragib Shahriar Abeg** · ID 2304017
+  [![LinkedIn](https://img.shields.io/badge/LinkedIn-000000?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/rsabeg)
+  [![GitHub](https://img.shields.io/badge/rsabeg-7C3AED?style=for-the-badge&logo=github&logoColor=white)](https://github.com/rsabeg)
+
+- **Joydeb Roy Nitai** · ID 2304030
+  [![LinkedIn](https://img.shields.io/badge/LinkedIn-000000?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/joydeb-roy-nitai-ba3a71424/)
+
+- **MD Harun Or Rashid** · ID 2304002
+  [![LinkedIn](https://img.shields.io/badge/LinkedIn-000000?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/md-harun-or-rashid-5809a6377/)
 
 Cybersecurity Engineering, University of Frontier Technology, Bangladesh
 
