@@ -1,0 +1,36 @@
+<!-- _sidebar.html
+     Shared left nav, included by every page.
+     Pass `active` from the parent template: 'dashboard' | 'arp' | 'syn' | 'rst' | 'reports' | 'settings'
+     Needs these routes to exist in app.py: dashboard, module_arp, module_syn, module_rst, reports, settings -->
+
+<div class="sidebar-reveal" id="sidebarReveal" title="Show sidebar">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z" fill="currentColor"/></svg>
+</div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="mark" id="sidebarToggle" title="Collapse sidebar">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z" fill="currentColor"/></svg>
+  </div>
+
+  <a href="{{ url_for('dashboard') }}" class="icon-btn {{ 'active' if active == 'dashboard' else '' }}" title="Live dashboard">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l4-8 4 14 3-10 2 4h5"/></svg>
+  </a>
+  <a href="{{ url_for('module_arp') }}" class="icon-btn {{ 'active' if active == 'arp' else '' }}" title="ARP poisoning / MITM">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="12" r="3"/><circle cx="17" cy="12" r="3"/><path d="M10 12h4"/></svg>
+  </a>
+  <a href="{{ url_for('module_syn') }}" class="icon-btn {{ 'active' if active == 'syn' else '' }}" title="SYN flood">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </a>
+  <a href="{{ url_for('module_rst') }}" class="icon-btn {{ 'active' if active == 'rst' else '' }}" title="RST injection">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/></svg>
+  </a>
+  <a href="{{ url_for('reports') }}" class="icon-btn {{ 'active' if active == 'reports' else '' }}" title="Reports">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+  </a>
+
+  <div class="spacer"></div>
+
+  <a href="{{ url_for('settings') }}" class="icon-btn {{ 'active' if active == 'settings' else '' }}" title="Settings">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+  </a>
+</aside>
