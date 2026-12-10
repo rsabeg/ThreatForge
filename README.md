@@ -80,7 +80,7 @@ rows), and a read-only settings page showing the detector's thresholds.
   [![GitHub](https://img.shields.io/badge/rsabeg-7C3AED?style=for-the-badge&logo=github&logoColor=white)](https://github.com/rsabeg)
 - **Joydeb Roy Nitai** · ID 2304030<br>
   [![LinkedIn](https://img.shields.io/badge/LinkedIn-000000?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/joydeb-roy-nitai-ba3a71424/)
-- **MD Harun Or Rashid** · ID 2304002<br>
+- **MD Harun Or Rashid** · ID 2304004<br>
   [![LinkedIn](https://img.shields.io/badge/LinkedIn-000000?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/md-harun-or-rashid-5809a6377/)
 
 Cybersecurity Engineering, University of Frontier Technology, Bangladesh
