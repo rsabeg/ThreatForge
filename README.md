@@ -1,4 +1,4 @@
-# ThreatForge — A Modular Attack-Detection Toolkit for Network Security
+<h1 align="center">ThreatForge — A Modular Attack-Detection Toolkit for Network Security</h1>
 
 ![Domain](https://img.shields.io/badge/Domain-Cybersecurity-red)
 ![Language](https://img.shields.io/badge/Language-Python-blue)
@@ -71,9 +71,24 @@ rows), and a read-only settings page showing the detector's thresholds.
 
 ## Author
 
-**Ragib Shahriar Abeg** — ID 2304017 — Cybersecurity Engineering, University
-of Frontier Technology, Bangladesh
-Course teammates: Joydeb Roy Nitai (2304030), MD Harun Or Rashid (2304002)
+<div align="center">
+
+**Ragib Shahriar Abeg** · ID 2304017
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-000000?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/rsabeg)
+[![GitHub](https://img.shields.io/badge/rsabeg-7C3AED?style=for-the-badge&logo=github&logoColor=white)](https://github.com/rsabeg)
+
+**Joydeb Roy Nitai** · ID 2304030
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-000000?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/joydeb-roy-nitai-ba3a71424/)
+
+**MD Harun Or Rashid** · ID 2304002
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-000000?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/md-harun-or-rashid-5809a6377/)
+
+</div>
+
+Cybersecurity Engineering, University of Frontier Technology, Bangladesh
 
 ## References
 
