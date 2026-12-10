@@ -73,7 +73,7 @@ rows), and a read-only settings page showing the detector's thresholds.
 - Known clean-up items: a `User.query.get()` deprecation warning, and
   `rst_injection.py`'s sniff filter has no host restriction yet.
 
-## Author ✍️
+##   Author ✍️
 
 - **Ragib Shahriar Abeg** · ID 2304017<br>
   [![LinkedIn](https://img.shields.io/badge/LinkedIn-000000?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/rsabeg)
