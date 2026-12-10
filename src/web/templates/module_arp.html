@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}ThreatForge — ARP Poisoning / MITM{% endblock %}
+{% block content %}
+
+{% include "_sidebar.html" with context %}
+
+<div class="shell" id="shell">
+  <div class="content-col">
+    {% with search_placeholder = "Search ARP alerts…" %}
+      {% include "_topbar.html" with context %}
+    {% endwith %}
+
+    <main class="main">
+      <h1 class="page-title">
+        ARP Poisoning / MITM
+        <span class="dim">Module 1 · arp_poison.py + sniffer_core.handle_arp</span>
+      </h1>
+
+      <div class="module-summary">
+        <span class="badge badge-done">Attack + Detect complete</span>
+        <span class="badge badge-todo">Mitigation not started</span>
+      </div>
+
+      <div class="info-grid">
+        <section class="panel info-card">
+          <div class="panel-head"><h3>What it does</h3></div>
+          <p>
+            <code>arp_poison.py</code>, run from Kali, sends forged ARP replies so that SEED A
+            and SEED B each believe Kali's MAC owns the other's IP. With IP forwarding and
+            <code>iptables FORWARD ACCEPT</code> enabled on Kali, this becomes a full
+            bidirectional man-in-the-middle: traffic between A and B is silently relayed
+            through the attacker.
+          </p>
+        </section>
+
+        <section class="panel info-card">
+          <div class="panel-head"><h3>How detection works</h3></div>
+          <p>
+            <code>sniffer_core.handle_arp()</code> builds a first-seen-wins trusted
+            IP&nbsp;→&nbsp;MAC table from observed ARP replies. The first time an IP is seen it's
+            learned silently (<code>[LEARN]</code> in the console). Any later ARP reply claiming
+            a different MAC for an already-known IP fires an <code>ARP_POISON</code> alert.
+          </p>
+          <div class="callout">
+            Ordering matters: the sniffer must be started <strong>before</strong> any attack, or
+            it will learn the poisoned state as legitimate and never alert. See the environment
+            notes for the recovery steps if this happens.
+          </div>
+        </section>
+
+        <section class="panel info-card run-card">
+          <div class="panel-head"><h3>Run it again</h3></div>
+          <ol class="run-steps">
+            <li>On SEED A — start the web app first and wait for clean <code>[LEARN]</code> lines:
+              <div class="code-block">cd ~/threatforge-web
+sudo python3 app.py</div>
+            </li>
+            <li>On Kali — enable forwarding and start the attack:
+              <div class="code-block">sudo sysctl -w net.ipv4.ip_forward=1
+sudo iptables -P FORWARD ACCEPT
+sudo python3 arp_poison.py</div>
+            </li>
+            <li>Optional verification on Kali, separate terminal:
+              <div class="code-block">sudo tcpdump -i eth0 icmp -n</div>
+            </li>
+            <li>On SEED B:
+              <div class="code-block">ping &lt;SEED_A_current_IP&gt;</div>
+            </li>
+          </ol>
+          <div class="callout">IPs/MACs are DHCP-assigned and change between sessions — confirm with <code>ip addr</code> before running.</div>
+        </section>
+      </div>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h3>ARP alerts</h3>
+          <span class="count-badge">{{ alerts|length }}</span>
+        </div>
+        <div class="alert-list">
+          {% for alert in alerts %}
+          <div class="alert-row">
+            <div class="alert-dot sev-high">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 9v4M12 17h.01M10.3 3.9L2.5 17a2 2 0 001.7 3h15.6a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
+            </div>
+            <div class="alert-main">
+              <div class="type">{{ alert.alert_type }}</div>
+              <div class="src">{{ alert.source }}</div>
+            </div>
+            <div class="alert-time">{{ alert.timestamp }}</div>
+          </div>
+          {% else %}
+          <div class="empty-state">No ARP_POISON alerts logged yet — run the module above to generate one.</div>
+          {% endfor %}
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}ThreatForge — SYN Flood{% endblock %}
+{% block content %}
+
+{% include "_sidebar.html" with context %}
+
+<div class="shell" id="shell">
+  <div class="content-col">
+    {% with search_placeholder = "Search SYN flood alerts…" %}
+      {% include "_topbar.html" with context %}
+    {% endwith %}
+
+    <main class="main">
+      <h1 class="page-title">
+        SYN Flood
+        <span class="dim">Module 2 · syn_flood.py + sniffer_core.handle_tcp</span>
+      </h1>
+
+      <div class="module-summary">
+        <span class="badge badge-done">Attack + Detect complete</span>
+        <span class="badge badge-todo">Mitigation not started</span>
+      </div>
+
+      <div class="info-grid">
+        <section class="panel info-card">
+          <div class="panel-head"><h3>What it does</h3></div>
+          <p>
+            <code>syn_flood.py</code>, run from Kali, sends a high rate of spoofed-source TCP
+            SYN packets at SEED A on port 80 — the classic half-open-connection resource
+            exhaustion attack.
+          </p>
+        </section>
+
+        <section class="panel info-card">
+          <div class="panel-head"><h3>How detection works</h3></div>
+          <p>
+            <code>handle_tcp()</code> tracks two counters in a 5-second sliding window: SYNs
+            <em>per source IP</em> and a <strong>global</strong> SYN count across all sources.
+          </p>
+          <div class="callout">
+            With spoofed source IPs, the per-source count never crosses its own threshold —
+            each forged IP only sends a few packets. The global counter is what actually catches
+            this attack: <code>GLOBAL_SYN_THRESHOLD</code> (50 SYNs / 5s) fires a
+            <code>SYN_FLOOD_SPOOFED</code> alert even when no single source looks suspicious on
+            its own.
+          </div>
+        </section>
+
+        <section class="panel info-card run-card">
+          <div class="panel-head"><h3>Run it again</h3></div>
+          <ol class="run-steps">
+            <li>On SEED A, terminal 1 — start the target service:
+              <div class="code-block">sudo python3 -m http.server 80</div>
+            </li>
+            <li>On SEED A, terminal 2 — start the web app + sniffer:
+              <div class="code-block">cd ~/threatforge-web
+sudo python3 app.py</div>
+            </li>
+            <li>On Kali — start the flood:
+              <div class="code-block">sudo python3 syn_flood.py</div>
+            </li>
+          </ol>
+        </section>
+      </div>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h3>SYN flood alerts</h3>
+          <span class="count-badge">{{ alerts|length }}</span>
+        </div>
+        <div class="alert-list">
+          {% for alert in alerts %}
+          <div class="alert-row">
+            <div class="alert-dot sev-med">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 9v4M12 17h.01M10.3 3.9L2.5 17a2 2 0 001.7 3h15.6a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
+            </div>
+            <div class="alert-main">
+              <div class="type">{{ alert.alert_type }}</div>
+              <div class="src">{{ alert.source }}</div>
+            </div>
+            <div class="alert-time">{{ alert.timestamp }}</div>
+          </div>
+          {% else %}
+          <div class="empty-state">No SYN_FLOOD alerts logged yet — run the module above to generate one.</div>
+          {% endfor %}
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+{% endblock %}
